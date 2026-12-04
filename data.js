@@ -6,6 +6,7 @@ window.SHOP = {
     ru: "г. Город, ул. Улица, 1 (укажите реальный адрес)",
     kk: "Қала, Көше, 1 (нақты мекенжайды жазыңыз)",
   },
+  instagram: "https://www.instagram.com/bafuri_yunitto_aktobe/",
   brands: { bafuri: "Bafuri", yunitto: "Yunitto", tokitoki: "Toki Toki" },
   cats: {
     laundry: {"ru": "Стирка", "kk": "Кір жуу"},
