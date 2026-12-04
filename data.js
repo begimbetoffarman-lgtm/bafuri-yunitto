@@ -6,7 +6,7 @@ window.SHOP = {
     ru: "г. Город, ул. Улица, 1 (укажите реальный адрес)",
     kk: "Қала, Көше, 1 (нақты мекенжайды жазыңыз)",
   },
-  brands: { bafuri: "Bafuri", yunitto: "Yunitto" },
+  brands: { bafuri: "Bafuri", yunitto: "Yunitto", tokitoki: "Toki Toki" },
   cats: {
     laundry: {"ru": "Стирка", "kk": "Кір жуу"},
     home: {"ru": "Для дома и посуды", "kk": "Үй және ыдыс"},
@@ -14,6 +14,7 @@ window.SHOP = {
     cotton: {"ru": "Вата и салфетки", "kk": "Мақта және майлықтар"},
     body: {"ru": "Уход за телом", "kk": "Дене күтімі"},
     paper: {"ru":"Туалетная бумага","kk":"Дәретхана қағазы"},
+    sweets: {"ru":"Сладости","kk":"Тәттілер"},
     baby: {"ru": "Подгузники", "kk": "Жөргектер"},
   },
   products: [
@@ -61,5 +62,7 @@ window.SHOP = {
     {"id": 42, "brand": "yunitto", "cat": "paper", "price": 1350, "img": "img/yunitto-tissue-blue.jpg", "name": {"ru": "Туалетная бумага, 10 рулонов (синяя)", "kk": "Дәретхана қағазы, 10 орам (көк)"}},
     {"id": 43, "brand": "yunitto", "cat": "paper", "price": 1700, "img": "img/yunitto-tissue-orange.jpg", "name": {"ru": "Туалетная бумага, 10 рулонов (оранжевая)", "kk": "Дәретхана қағазы, 10 орам (қызғылт сары)"}},
     {"id": 44, "brand": "bafuri", "cat": "paper", "price": 950, "img": "img/bafuri-tissue-10.jpg", "name": {"ru": "Туалетная бумага, 10 рулонов", "kk": "Дәретхана қағазы, 10 орам"}},
+    {"id": 45, "brand": "tokitoki", "cat": "sweets", "price": 330, "img": "img/tokitoki-mix.jpg", "name": {"ru": "Мармелад Toki Toki, ассорти", "kk": "Toki Toki мармелады, ассорти"}},
+    {"id": 46, "brand": "tokitoki", "cat": "sweets", "price": 2100, "img": "img/tokitoki-cantaloupe.jpg", "name": {"ru": "Мармелад Toki Toki Cantaloupe, дыня", "kk": "Toki Toki Cantaloupe мармелады, қауын"}},
   ],
 };
