@@ -58,6 +58,7 @@ header .wrap{display:flex;align-items:center;gap:.5rem;height:3.75rem}
 .info{padding:.75rem;display:flex;flex-direction:column;gap:.15rem;flex:1}
 .info small{color:var(--muted)}
 .info h3{font-size:1.05rem;font-weight:700}
+.price.ask{font-size:1rem;color:var(--muted)}
 .price{font-weight:900;font-size:1.25rem;margin-top:auto;padding-top:.5rem}
 .add{border:0;border-top:2px solid var(--line);background:var(--ink);color:var(--bg);padding:.75rem;font-weight:700;border-radius:0}
 .add:hover{background:var(--bafuri)}
@@ -154,7 +155,7 @@ form input[type=text],form input[type=tel],form textarea{width:100%;border:2px s
 const S = window.SHOP;
 const I = {
   ru:{favs:"Избранное",cart:"Корзина",open:"Смотреть товары",lead:"Выберите товары, соберите заказ и отправьте его нам в WhatsApp.",
-    all:"Все",add:"В корзину",total:"Итого",pickup:"Самовывоз",delivery:"Доставка",
+    ask:"Цена по запросу",all:"Все",add:"В корзину",total:"Итого",pickup:"Самовывоз",delivery:"Доставка",
     pickupNote:"Адрес самовывоза: ",deliveryNote:"Стоимость доставки уточнит менеджер.",
     addr:"Адрес доставки",name:"Ваше имя",phone:"Телефон",comment:"Комментарий (необязательно)",
     send:"Отправить заказ в WhatsApp",emptyCart:"В корзине пусто. Добавьте товары из каталога.",
@@ -162,7 +163,7 @@ const I = {
     fill:"Заполните имя, телефон",fillAddr:" и адрес доставки",remove:"Убрать",toCart:"В корзину",
     order:"Новый заказ",client:"Клиент",receive:"Получение",items:"Товары",sum:"Сумма",delNote:"доставка оплачивается отдельно"},
   kk:{favs:"Таңдаулылар",cart:"Себет",open:"Тауарларды көру",lead:"Тауарларды таңдап, тапсырысты жинап, бізге WhatsApp арқылы жіберіңіз.",
-    all:"Барлығы",add:"Себетке",total:"Жиыны",pickup:"Өзі алып кету",delivery:"Жеткізу",
+    ask:"Баға сұраңыз",all:"Барлығы",add:"Себетке",total:"Жиыны",pickup:"Өзі алып кету",delivery:"Жеткізу",
     pickupNote:"Алып кету мекенжайы: ",deliveryNote:"Жеткізу құнын менеджер нақтылайды.",
     addr:"Жеткізу мекенжайы",name:"Атыңыз",phone:"Телефон",comment:"Пікір (міндетті емес)",
     send:"Тапсырысты WhatsApp-қа жіберу",emptyCart:"Себет бос. Каталогтан тауар қосыңыз.",
@@ -174,7 +175,7 @@ const $ = s => document.querySelector(s);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
 let lang = load("lang", "ru"), cart = load("cart", {}), favs = load("favs", []), f = { brand: "", cat: "" };
 const t = k => I[lang][k];
-const fmt = n => n.toLocaleString("ru-RU") + " ₸";
+const fmt = n => n ? n.toLocaleString("ru-RU") + " ₸" : t("ask");
 const byId = id => S.products.find(p => p.id == id);
 const save = () => { localStorage.lang = JSON.stringify(lang); localStorage.cart = JSON.stringify(cart); localStorage.favs = JSON.stringify(favs); };
 const pic = p => p.img ? `<img src="${p.img}" alt="" loading="lazy">` : S.brands[p.brand][0];
@@ -199,7 +200,7 @@ function render() {
     <article class="card">
       <div class="pic ${p.brand}">${pic(p)}
         <button class="heart" data-act="fav" data-id="${p.id}" aria-pressed="${favs.includes(p.id)}" aria-label="${t("favs")}">♥</button></div>
-      <div class="info"><small>${S.brands[p.brand]} · ${S.cats[p.cat][lang]}</small><h3>${p.name[lang]}</h3><div class="price">${fmt(p.price)}</div></div>
+      <div class="info"><small>${S.brands[p.brand]} · ${S.cats[p.cat][lang]}</small><h3>${p.name[lang]}</h3><div class="price${p.price ? "" : " ask"}">${fmt(p.price)}</div></div>
       <button class="add" data-act="add" data-id="${p.id}">${t("add")}</button>
     </article>`).join("") || `<p class="empty">${t("emptyList")}</p>`;
 

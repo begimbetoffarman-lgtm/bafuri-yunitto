@@ -1,4 +1,5 @@
 // Единственный файл, который нужно править: товары, цены, номер WhatsApp, адрес.
+// price: 0 = "Цена по запросу". Казахские названия требуют проверки носителем.
 window.SHOP = {
   whatsapp: "77000000000", // без плюса и пробелов, пример: 77011234567
   pickup: {
@@ -7,19 +8,40 @@ window.SHOP = {
   },
   brands: { bafuri: "Bafuri", yunitto: "Yunitto" },
   cats: {
-    c1: { ru: "Категория 1", kk: "1-санат" },
-    c2: { ru: "Категория 2", kk: "2-санат" },
-    c3: { ru: "Категория 3", kk: "3-санат" },
+    laundry: {"ru": "Стирка", "kk": "Кір жуу"},
+    home: {"ru": "Для дома и посуды", "kk": "Үй және ыдыс"},
+    oral: {"ru": "Гигиена полости рта", "kk": "Ауыз қуысының гигиенасы"},
+    cotton: {"ru": "Вата и салфетки", "kk": "Мақта және майлықтар"},
+    body: {"ru": "Уход за телом", "kk": "Дене күтімі"},
+    baby: {"ru": "Подгузники", "kk": "Жөргектер"},
   },
-  // img: "img/имя.jpg" — положите фото в папку img; без img показывается заглушка
   products: [
-    { id: 1, brand: "bafuri", cat: "c1", price: 4500, name: { ru: "Товар Bafuri 1", kk: "Bafuri тауары 1" } },
-    { id: 2, brand: "bafuri", cat: "c1", price: 6200, name: { ru: "Товар Bafuri 2", kk: "Bafuri тауары 2" } },
-    { id: 3, brand: "bafuri", cat: "c2", price: 8900, name: { ru: "Товар Bafuri 3", kk: "Bafuri тауары 3" } },
-    { id: 4, brand: "bafuri", cat: "c3", price: 12500, name: { ru: "Товар Bafuri 4", kk: "Bafuri тауары 4" } },
-    { id: 5, brand: "yunitto", cat: "c1", price: 3900, name: { ru: "Товар Yunitto 1", kk: "Yunitto тауары 1" } },
-    { id: 6, brand: "yunitto", cat: "c2", price: 7400, name: { ru: "Товар Yunitto 2", kk: "Yunitto тауары 2" } },
-    { id: 7, brand: "yunitto", cat: "c2", price: 9800, name: { ru: "Товар Yunitto 3", kk: "Yunitto тауары 3" } },
-    { id: 8, brand: "yunitto", cat: "c3", price: 15000, name: { ru: "Товар Yunitto 4", kk: "Yunitto тауары 4" } },
+    {"id": 1, "brand": "yunitto", "cat": "laundry", "price": 0, "img": "img/yunitto-powder-pink.jpg", "name": {"ru": "Стиральный порошок Color (цветочный)", "kk": "Color кір жуу ұнтағы (гүлді)"}},
+    {"id": 2, "brand": "yunitto", "cat": "laundry", "price": 0, "img": "img/yunitto-powder-blue.jpg", "name": {"ru": "Стиральный порошок Color (глубокая очистка)", "kk": "Color кір жуу ұнтағы (терең тазалау)"}},
+    {"id": 3, "brand": "bafuri", "cat": "laundry", "price": 0, "img": "img/bafuri-laundry-gel-4l.jpg", "name": {"ru": "Парфюмированный гель для стирки, 4 л", "kk": "Иісті кір жуу гелі, 4 л"}},
+    {"id": 4, "brand": "bafuri", "cat": "laundry", "price": 0, "img": "img/bafuri-capsules.jpg", "name": {"ru": "Капсулы для стирки 4 в 1", "kk": "Кір жууға арналған капсулалар 4-і-1"}},
+    {"id": 5, "brand": "yunitto", "cat": "home", "price": 0, "img": "img/yunitto-dishgel-1500.jpg", "name": {"ru": "Средство для мытья посуды, 1,5 кг", "kk": "Ыдыс жуу құралы, 1,5 кг"}},
+    {"id": 6, "brand": "yunitto", "cat": "home", "price": 0, "img": "img/yunitto-dishgel-900.jpg", "name": {"ru": "Средство для мытья посуды, 900 г", "kk": "Ыдыс жуу құралы, 900 г"}},
+    {"id": 7, "brand": "bafuri", "cat": "home", "price": 0, "img": "img/bafuri-dishgel.jpg", "name": {"ru": "Средство для мытья посуды", "kk": "Ыдыс жуу құралы"}},
+    {"id": 8, "brand": "yunitto", "cat": "home", "price": 0, "img": "img/yunitto-sponges.jpg", "name": {"ru": "Губки для посуды, набор 5+1", "kk": "Ыдыс жуатын губкалар, 5+1 жиынтық"}},
+    {"id": 9, "brand": "bafuri", "cat": "home", "price": 0, "img": "img/bafuri-universal-wipes.jpg", "name": {"ru": "Универсальные салфетки", "kk": "Әмбебап майлықтар"}},
+    {"id": 10, "brand": "yunitto", "cat": "oral", "price": 0, "img": "img/yunitto-paste-mint.jpg", "name": {"ru": "Зубная паста Cool Mint", "kk": "Cool Mint тіс пастасы"}},
+    {"id": 11, "brand": "yunitto", "cat": "oral", "price": 0, "img": "img/yunitto-paste-whitening.jpg", "name": {"ru": "Зубная паста Extreme Whitening", "kk": "Extreme Whitening тіс пастасы"}},
+    {"id": 12, "brand": "yunitto", "cat": "oral", "price": 0, "img": "img/yunitto-paste-propolis.jpg", "name": {"ru": "Зубная паста с прополисом", "kk": "Прополисті тіс пастасы"}},
+    {"id": 13, "brand": "yunitto", "cat": "oral", "price": 0, "img": "img/yunitto-paste-kids.jpg", "name": {"ru": "Детская зубная паста", "kk": "Балалар тіс пастасы"}},
+    {"id": 14, "brand": "yunitto", "cat": "oral", "price": 0, "img": "img/yunitto-brushes.jpg", "name": {"ru": "Зубные щётки", "kk": "Тіс щеткалары"}},
+    {"id": 15, "brand": "yunitto", "cat": "cotton", "price": 0, "img": "img/yunitto-cotton-rounds.jpg", "name": {"ru": "Ватные диски Premium Quality, 100 шт", "kk": "Premium Quality мақта дискілері, 100 дана"}},
+    {"id": 16, "brand": "bafuri", "cat": "cotton", "price": 0, "img": "img/bafuri-cotton-rounds.jpg", "name": {"ru": "Ватные диски Cotton Rounds", "kk": "Cotton Rounds мақта дискілері"}},
+    {"id": 17, "brand": "yunitto", "cat": "cotton", "price": 0, "img": "img/yunitto-cotton-buds.jpg", "name": {"ru": "Ватные палочки, 300 шт", "kk": "Мақта таяқшалары, 300 дана"}},
+    {"id": 18, "brand": "yunitto", "cat": "cotton", "price": 0, "img": "img/yunitto-wipes-80.jpg", "name": {"ru": "Влажные салфетки, 80 шт", "kk": "Дымқыл майлықтар, 80 дана"}},
+    {"id": 19, "brand": "bafuri", "cat": "cotton", "price": 0, "img": "img/bafuri-wipes.jpg", "name": {"ru": "Влажные салфетки", "kk": "Дымқыл майлықтар"}},
+    {"id": 20, "brand": "yunitto", "cat": "body", "price": 0, "img": "img/yunitto-shower-morning.jpg", "name": {"ru": "Гель для душа Morning, 500 мл", "kk": "Morning душ гелі, 500 мл"}},
+    {"id": 21, "brand": "yunitto", "cat": "body", "price": 0, "img": "img/yunitto-shower-night.jpg", "name": {"ru": "Гель для душа Night, 500 мл", "kk": "Night душ гелі, 500 мл"}},
+    {"id": 22, "brand": "yunitto", "cat": "body", "price": 0, "img": "img/yunitto-ginger.jpg", "name": {"ru": "Шампунь и маска с имбирём, 500 мл", "kk": "Зімбірлі шампунь және маска, 500 мл"}},
+    {"id": 23, "brand": "yunitto", "cat": "body", "price": 0, "img": "img/yunitto-handsoap.jpg", "name": {"ru": "Жидкое мыло для рук", "kk": "Қолға арналған сұйық сабын"}},
+    {"id": 24, "brand": "yunitto", "cat": "body", "price": 0, "img": "img/yunitto-soap-lavender.jpg", "name": {"ru": "Парфюмированное мыло Lavender", "kk": "Иісті сабын Lavender"}},
+    {"id": 25, "brand": "yunitto", "cat": "body", "price": 0, "img": "img/yunitto-soap-fresh.jpg", "name": {"ru": "Парфюмированное мыло Fresh Leaf", "kk": "Иісті сабын Fresh Leaf"}},
+    {"id": 26, "brand": "yunitto", "cat": "body", "price": 0, "img": "img/yunitto-soap-pink.jpg", "name": {"ru": "Парфюмированное мыло Pink Silk", "kk": "Иісті сабын Pink Silk"}},
+    {"id": 27, "brand": "bafuri", "cat": "baby", "price": 0, "img": "img/bafuri-diapers.jpg", "name": {"ru": "Детские подгузники", "kk": "Балалар жөргектері"}},
   ],
 };
