@@ -6,6 +6,18 @@
 <title>Bafuri &amp; Yunitto — Магазин японского качества в Актобе</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230d9488'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='28'>BY</text></svg>">
 <meta name="description" content="Bafuri, Yunitto и Toki Toki в Актобе. Бытовая химия, уход за телом, подгузники, ватные изделия и сладости с доставкой и самовывозом.">
+<link rel="canonical" href="https://bafuri-yunitto.vercel.app/">
+<meta name="theme-color" content="#0d9488">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bafuri & Yunitto">
+<meta property="og:title" content="Bafuri & Yunitto — японское качество в Актобе">
+<meta property="og:description" content="Стирка, посуда, уход, подгузники. Каталог с ценами, заказ в WhatsApp, самовывоз и доставка по Актобе.">
+<meta property="og:image" content="https://bafuri-yunitto.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -655,6 +667,40 @@ fieldset input { position: absolute; opacity: 0; }
 .send-wa:hover { background: #16a34a; }
 .err { color: #dc2626; font-size: 0.82rem; font-weight: 600; min-height: 1.1em; }
 
+/* UX pass: cart room, roomy product modal, touch targets */
+#cartDlg .db { min-height: 38%; }
+form.checkout { gap: 0.5rem; padding: 0.85rem 1.25rem; }
+dialog.modal { width: min(780px, 94vw); }
+.modal-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.modal-info .btn-lg { white-space: nowrap; min-width: 0; }
+.qty button { width: 2.1rem; height: 2.1rem; }
+.up-card button { width: 2.1rem; height: 2.1rem; }
+@media (pointer: coarse) {
+  .heart, .x { width: 2.75rem; height: 2.75rem; }
+  .qty button, .up-card button { width: 2.75rem; height: 2.75rem; }
+  .chip { min-height: 2.75rem; }
+  .card-stepper { height: 2.9rem; }
+  .add-btn { height: 2.9rem; }
+}
+@media (max-width: 640px) {
+  dialog.modal { margin: auto 0 0; width: 100%; border-radius: 24px 24px 0 0; animation: sheetUp 0.28s var(--ease); }
+  @keyframes sheetUp { from { transform: translateY(48px); opacity: 0; } }
+}
+/* Motion: heart pop, image skeleton, fly-to-cart */
+.heart.pop { animation: heartPop 0.38s var(--ease); }
+@keyframes heartPop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.pic { background: linear-gradient(100deg, #f0f2f0 30%, #fafbfa 50%, #f0f2f0 70%); background-size: 220% 100%; animation: shimmer 1.4s linear infinite; }
+.pic.ok { background: #fbfcfb; animation: none; }
+.pic img { opacity: 0; transition: opacity 0.3s var(--ease), transform 0.35s var(--ease); }
+.pic.ok img { opacity: 1; }
+@keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.fly-img { position: fixed; z-index: 100; pointer-events: none; object-fit: contain; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+@media (prefers-reduced-motion: reduce) {
+  .heart.pop, .pic { animation: none; }
+  .pic img { opacity: 1; }
+  dialog.modal { animation: none; }
+}
+
 /* Footer */
 footer {
   background: var(--surface); border-top: 1px solid var(--line);
@@ -1279,7 +1325,40 @@ const cardObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.05 });
 
+// Image skeleton: mark .pic as loaded
+document.addEventListener("load", e => {
+  if (e.target.tagName === "IMG") { const p = e.target.closest(".pic"); if (p) p.classList.add("ok"); }
+}, true);
+document.addEventListener("error", e => {
+  if (e.target.tagName === "IMG") { const p = e.target.closest(".pic"); if (p) p.classList.add("ok"); }
+}, true);
+function markLoadedPics() {
+  document.querySelectorAll(".pic").forEach(p => { const i = p.querySelector("img"); if (i && i.complete) p.classList.add("ok"); });
+}
+// Fly the product photo to the cart button
+function flyToCart(btn) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const src = btn.closest(".card")?.querySelector(".pic img"); // (modal sits in the top layer, so no fly there)
+  const target = document.querySelector('[data-open="cart"]');
+  if (!src || !target || !src.complete) return;
+  const a = src.getBoundingClientRect(), b = target.getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  const s = Math.min(a.width, 140);
+  const fly = document.createElement("img");
+  fly.src = src.currentSrc || src.src; fly.className = "fly-img"; fly.alt = "";
+  const x0 = a.left + (a.width - s) / 2, y0 = a.top + (a.height - s) / 2;
+  Object.assign(fly.style, { left: x0 + "px", top: y0 + "px", width: s + "px", height: s + "px" });
+  document.body.appendChild(fly);
+  const dx = b.left + b.width / 2 - (x0 + s / 2), dy = b.top + b.height / 2 - (y0 + s / 2);
+  const an = fly.animate([
+    { transform: "translate(0,0) scale(1)", opacity: 0.95 },
+    { transform: `translate(${dx * 0.6}px, ${dy * 0.6 - 40}px) scale(0.55)`, opacity: 0.9, offset: 0.55 },
+    { transform: `translate(${dx}px, ${dy}px) scale(0.12)`, opacity: 0.25 }
+  ], { duration: 560, easing: "cubic-bezier(.4,.1,.3,1)" });
+  an.onfinish = () => fly.remove();
+}
 function observeCards() {
+  markLoadedPics();
   document.querySelectorAll(".card").forEach(c => cardObserver.observe(c));
 }
 
@@ -1466,12 +1545,14 @@ document.addEventListener("click", e => {
     const id = +favBtn.dataset.fav;
     favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
     saveState(); updateCounts(); renderGrid(); renderFavs();
+    if (favs.includes(id)) document.querySelectorAll(`[data-fav="${id}"]`).forEach(h => { h.classList.remove("pop"); void h.offsetWidth; h.classList.add("pop"); });
     return;
   }
   const incBtn = e.target.closest("[data-inc]");
   if (incBtn) {
     const id = +incBtn.dataset.inc;
     const wasZero = !cart[id];
+    flyToCart(incBtn);
     cart[id] = (cart[id] || 0) + 1;
     saveState(); updateCounts(); renderGrid(); renderCart();
     const cb = document.querySelector('[data-open="cart"]');
