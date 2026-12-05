@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bafuri &amp; Yunitto — Магазин японского качества в Актобе</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230d9488'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='28'>BY</text></svg>">
 <meta name="description" content="Bafuri, Yunitto и Toki Toki в Актобе. Бытовая химия, уход за телом, подгузники, ватные изделия и сладости с доставкой и самовывозом.">
@@ -690,6 +690,53 @@ dialog.modal { width: min(780px, 94vw); }
   .modal-pic img { max-width: 100%; max-height: 100%; width: auto; height: auto; justify-self: center; }
   @keyframes sheetUp { from { transform: translateY(48px); opacity: 0; } }
 }
+/* Mobile comfort pass */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, select, label, .card, .pic { touch-action: manipulation; }
+.modal-actions { background: var(--surface); }
+.ma-price { display: none; }
+@media (max-width: 640px) {
+  /* 16px inputs: iOS Safari will not auto-zoom the page on focus */
+  .search-box input, .sort-sel, .inp, textarea, select { font-size: 16px; }
+  .search-box input { height: 2.9rem; }
+  .sort-sel { height: 2.9rem; }
+  .inp { padding: 0.8rem 0.9rem; }
+  /* shorter road to the products: no duplicate brand tiles, no video block, compact hero */
+  .hero { padding: 1.25rem 0 1.25rem; }
+  .brand-cards, .hero-bento { display: none; }
+  .hero h1 { font-size: clamp(1.7rem, 8vw, 2.1rem); line-height: 1.1; }
+  .hero-sub { font-size: 0.95rem; }
+  .hero-actions { gap: 0.5rem; }
+  .creatives, .info-strip {
+    display: flex; gap: 0.65rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    width: 100%; max-width: none; margin-left: 0; margin-right: 0; padding: 0 1rem 0.4rem; scroll-padding-left: 1rem; scrollbar-width: none;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+  .creatives::-webkit-scrollbar, .info-strip::-webkit-scrollbar { display: none; }
+  .creative-card, .info-pill { flex: 0 0 82%; scroll-snap-align: start; }
+  .creative-card { padding: 0.9rem 1rem; }
+  .creatives { margin-bottom: 0.9rem; }
+  .info-strip { margin-bottom: 1rem; }
+  /* tall packs/bottles get a taller frame so they are not tiny */
+  .card .pic { aspect-ratio: 4 / 5; padding: 0.4rem; }
+  .card:active { transform: scale(0.985); }
+  /* product sheet: price/add button always visible */
+  .modal-actions {
+    position: sticky; bottom: 0; z-index: 2;
+    margin: 0.25rem -1.25rem -1.25rem; padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line); box-shadow: 0 -8px 20px rgba(17, 24, 39, 0.06);
+  }
+  .modal-actions .btn-lg { min-height: 3rem; }
+  .ma-price { display: flex; align-items: center; font-weight: 800; font-size: 1.2rem; white-space: nowrap; color: var(--accent); }
+  /* cart & favourites drawers: full width on phones (UA default leaves a gap) */
+  dialog:not(.modal) { max-width: 100%; width: 100%; border-left: 0; }
+  /* notch / home-indicator safe areas */
+  .float-cart { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .to-top { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+
 /* Motion: heart pop, image skeleton, fly-to-cart */
 .heart.pop { animation: heartPop 0.38s var(--ease); }
 @keyframes heartPop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
@@ -800,7 +847,7 @@ footer {
 
 <main>
   <section class="hero">
-    <video class="hero-bg-video" src="video/yunitto-brand.mp4" autoplay muted loop playsinline></video>
+    <video class="hero-bg-video" data-src="video/yunitto-brand.mp4" preload="none" muted loop playsinline></video>
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow"><span class="dot"></span><span data-i="eyebrow">Актобе · Японское качество · В наличии</span></div>
@@ -832,7 +879,7 @@ footer {
       <div class="hero-bento">
         <div class="bento-item tall">
           <span class="bento-tag">▶ @bafuri_yunitto_aktobe</span>
-          <video class="bento-video" src="video/aktobe-store.mp4" autoplay muted loop playsinline></video>
+          <video class="bento-video" data-src="video/aktobe-store.mp4" preload="none" muted loop playsinline></video>
           <span class="bento-pill">Актобе · Оптом и в розницу</span>
         </div>
         <div class="bento-item" data-view="1" style="cursor:pointer">
@@ -855,13 +902,13 @@ footer {
       <span class="t-pill">🍈 <b>Toki Toki</b> · Фруктовый мармелад</span>
       <span class="t-pill">📍 Самовывоз Актобе · Авиатор, 1к/1</span>
       <span class="t-pill">💬 Заказ в 1 клик · WhatsApp +7 707 928 7575</span>
-      <span class="t-pill">✨ 57 товаров в наличии</span>
+      <span class="t-pill">✨ 100+ товаров в наличии</span>
       <span class="t-pill">🇯🇵 <b>Yunitto</b> · Японское качество</span>
       <span class="t-pill">🌿 <b>Bafuri</b> · Эко-уход и стирка</span>
       <span class="t-pill">🍈 <b>Toki Toki</b> · Фруктовый мармелад</span>
       <span class="t-pill">📍 Самовывоз Актобе · Авиатор, 1к/1</span>
       <span class="t-pill">💬 Заказ в 1 клик · WhatsApp +7 707 928 7575</span>
-      <span class="t-pill">✨ 57 товаров в наличии</span>
+      <span class="t-pill">✨ 100+ товаров в наличии</span>
     </div>
   </div>
 
@@ -950,17 +997,17 @@ footer {
       </div>
       <div class="sg-grid">
         <div class="sg-box sg-bafuri">
-          <h4>🌿 Bafuri · Размер 1 — 2 400 ₸ · Размеры 2–7 (подгузники и трусики) — 3 150 ₸</h4>
+          <h4>🌿 Bafuri · Размер 1 — 2 400 ₸ · Размеры 2–7 (подгузники и трусики) — 3 100 ₸</h4>
           <table class="sg-table">
             <thead><tr><th>Размер</th><th>Вес ребёнка</th><th>Подгузники</th><th>Трусики</th><th>Цена</th></tr></thead>
             <tbody>
               <tr><td><b>NB / 1</b></td><td>до 5 кг</td><td>42 шт</td><td>—</td><td><b>2 400 ₸</b></td></tr>
-              <tr><td><b>S / 2</b></td><td>4–8 кг</td><td>64 шт</td><td>—</td><td><b>3 150 ₸</b></td></tr>
-              <tr><td><b>M / 3</b></td><td>6–11 кг</td><td>58 шт</td><td>46 шт</td><td><b>3 150 ₸</b></td></tr>
-              <tr><td><b>L / 4</b></td><td>9–14 кг</td><td>52 шт</td><td>44 шт</td><td><b>3 150 ₸</b></td></tr>
-              <tr><td><b>XL / 5</b></td><td>12–17 кг</td><td>44 шт</td><td>42 шт</td><td><b>3 150 ₸</b></td></tr>
-              <tr><td><b>XXL / 6</b></td><td>от 15 кг</td><td>40 шт</td><td>40 шт</td><td><b>3 150 ₸</b></td></tr>
-              <tr><td><b>7</b></td><td>от 17 кг</td><td>есть</td><td>есть</td><td><b>3 150 ₸</b></td></tr>
+              <tr><td><b>S / 2</b></td><td>4–8 кг</td><td>64 шт</td><td>—</td><td><b>3 100 ₸</b></td></tr>
+              <tr><td><b>M / 3</b></td><td>6–11 кг</td><td>58 шт</td><td>46 шт</td><td><b>3 100 ₸</b></td></tr>
+              <tr><td><b>L / 4</b></td><td>9–14 кг</td><td>52 шт</td><td>44 шт</td><td><b>3 100 ₸</b></td></tr>
+              <tr><td><b>XL / 5</b></td><td>12–17 кг</td><td>44 шт</td><td>42 шт</td><td><b>3 100 ₸</b></td></tr>
+              <tr><td><b>XXL / 6</b></td><td>от 15 кг</td><td>40 шт</td><td>40 шт</td><td><b>3 100 ₸</b></td></tr>
+              <tr><td><b>7</b></td><td>от 17 кг</td><td>есть</td><td>есть</td><td><b>3 100 ₸</b></td></tr>
             </tbody>
           </table>
         </div>
@@ -1090,7 +1137,7 @@ const I18N = {
     emptyFav: "В избранном пока пусто. Нажмите ♥ на любом товаре.",
     emptyCart: "Корзина пуста. Добавьте нужные товары из каталога.",
     pickup: "Самовывоз", delivery: "Доставка по Актобе",
-    addrPh: "Адрес доставки (улица, дом, кв)", namePh: "Ваше имя *", notePh: "Комментарий к заказу (необязательно)",
+    addrPh: "Адрес доставки (улица, дом, кв)", namePh: "Ваше имя *", notePh: "Комментарий (необязательно)",
     total: "Итого", sendWa: "Оформить заказ в WhatsApp",
     needItems: "Добавьте хотя бы один товар в корзину",
     needAddr: "Укажите адрес доставки", needName: "Укажите ваше имя",
@@ -1487,7 +1534,8 @@ function openProductModal(id) {
       </div>
       <div class="modal-price">${fmt(p.price)}</div>
       ${p.sizes ? `<div class="sg-pills">${p.sizes.map((sz, i) => `<button type="button" class="sg-pill" aria-pressed="${i === 0}" onclick="this.parentElement.querySelectorAll('.sg-pill').forEach(b=>b.setAttribute('aria-pressed','false'));this.setAttribute('aria-pressed','true')">${sz}</button>`).join("")}</div>` : ""}
-      <div style="margin-top:auto;display:flex;gap:.5rem">
+      <div class="modal-actions" style="margin-top:auto;display:flex;gap:.5rem;align-items:stretch">
+        <div class="ma-price">${fmt(p.price)}</div>
         <button class="btn-lg btn-dark" style="flex:1;justify-content:center" data-inc="${p.id}">${L.add}</button>
         <button class="hbtn" data-fav="${p.id}" aria-pressed="${favs.includes(p.id)}" style="height:auto;padding:0 1rem">♥</button>
       </div>
@@ -1662,6 +1710,18 @@ updateCounts();
     });
   }, { passive: true });
   top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
+</script>
+<script>
+// Videos are heavy (~8 MB): only load them on wide screens and when data saver is off
+(function () {
+  var small = window.matchMedia("(max-width: 640px)").matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  if (small || save) return;
+  document.querySelectorAll("video[data-src]").forEach(function (v) {
+    v.src = v.dataset.src; v.autoplay = true;
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  });
 })();
 </script>
 </body>
