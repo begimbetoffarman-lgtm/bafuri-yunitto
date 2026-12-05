@@ -82,6 +82,7 @@ window.SHOP = {
     { id: 20, brand: "yunitto", cat: "body", price: 1280, badge: "500 мл", img: "img/yunitto-shower-morning.jpg", name: { ru: "Гель для душа Yunitto Morning, 500 мл", kk: "Yunitto Morning душ гелі, 500 мл" } },
     { id: 21, brand: "yunitto", cat: "body", price: 1280, badge: "500 мл", img: "img/yunitto-shower-night.jpg", name: { ru: "Гель для душа Yunitto Night, 500 мл", kk: "Yunitto Night душ гелі, 500 мл" } },
     { id: 22, brand: "yunitto", cat: "body", price: 1500, badge: "500 мл", img: "img/yunitto-ginger.jpg", name: { ru: "Шампунь Yunitto с имбирём, 500 мл", kk: "Зімбірлі Yunitto шампуні, 500 мл" } },
+    { id: 131, brand: "yunitto", cat: "body", price: 800, badge: "250 мл", img: "img/yunitto-ginger-250.jpg", name: { ru: "Шампунь Yunitto с имбирём, 250 мл", kk: "Зімбірлі Yunitto шампуні, 250 мл" } },
     { id: 28, brand: "yunitto", cat: "body", price: 1750, badge: "500 мл", img: "img/yunitto-ginger-clean.jpg", name: { ru: "Маска для волос Yunitto с имбирём, 500 мл", kk: "Зімбірлі Yunitto шаш маскасы, 500 мл" } },
     { id: 23, brand: "yunitto", cat: "body", price: 1600, badge: "5 в 1 · 400 мл", img: "img/yunitto-women-shampoo.jpg", name: { ru: "Шампунь для женщин Yunitto 5 в 1, 400 мл", kk: "Әйелдерге арналған Yunitto 5-і-1 сусабыны, 400 мл" } },
     { id: 41, brand: "yunitto", cat: "body", price: 1000, badge: "3 в 1 · 300 мл", img: "img/yunitto-kids-shampoo.jpg", name: { ru: "Детский шампунь Yunitto 3 в 1, 300 мл", kk: "Балаларға арналған Yunitto 3-і-1 шампуні, 300 мл" } },
