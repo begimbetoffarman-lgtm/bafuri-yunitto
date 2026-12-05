@@ -47,14 +47,10 @@ window.SHOP = {
     { id: 7, brand: "bafuri", cat: "home", price: 880, badge: "Канистра", img: "img/bafuri-dishgel-clean.jpg", name: { ru: "Средство для мытья посуды Bafuri с дозатором", kk: "Дозаторы бар Bafuri ыдыс жуу сұйықтығы" } },
     { id: 49, brand: "yunitto", cat: "home", price: 1700, badge: "Хит", img: "img/yunitto-super-brush.jpg", name: { ru: "Набор для уборки Yunitto Super Brush (щётка + 4 губки)", kk: "Yunitto Super Brush жиынтығы (щетка + 4 губка)" } },
     { id: 50, brand: "yunitto", cat: "home", price: 1500, badge: "Набор", img: "img/yunitto-brush-sponges.jpg", name: { ru: "Щётка с дозатором и набором губок Yunitto", kk: "Дозаторы және губкалары бар Yunitto щеткасы" } },
-    { id: 8, brand: "yunitto", cat: "home", price: 260, badge: "5+1 шт", img: "img/yunitto-sponges-green.jpg", name: { ru: "Губки для посуды Yunitto, 5+1 шт", kk: "Yunitto ыдыс жуатын губкалары, 5+1 дана" } },
     { id: 32, brand: "yunitto", cat: "home", price: 300, badge: "4 шт", img: "img/yunitto-sponges-4.jpg", name: { ru: "Губки для посуды Yunitto, 4 шт", kk: "Yunitto ыдыс жуатын губкалары, 4 дана" } },
     { id: 33, brand: "yunitto", cat: "home", price: 260, badge: "3 шт", img: "img/yunitto-sponges-3.jpg", name: { ru: "Губки для посуды Yunitto, 3 шт", kk: "Yunitto ыдыс жуатын губкалары, 3 дана" } },
-    { id: 34, brand: "yunitto", cat: "home", price: 470, badge: "7+1 шт", img: "img/yunitto-sponges-7.jpg", name: { ru: "Губки для посуды Yunitto, 7+1 шт", kk: "Yunitto ыдыс жуатын губкалары, 7+1 дана" } },
     { id: 35, brand: "yunitto", cat: "home", price: 110, badge: "1 шт", img: "img/yunitto-scourer.jpg", name: { ru: "Металлическая мочалка Yunitto", kk: "Yunitto металл мочалкасы" } },
     { id: 52, brand: "yunitto", cat: "home", price: 220, badge: "Упаковка", img: "img/yunitto-scourer-pack.jpg", name: { ru: "Металлические мочалки Yunitto (набор)", kk: "Yunitto металл мочалкалары (жиынтық)" } },
-    { id: 36, brand: "yunitto", cat: "home", price: 660, badge: "12 шт", img: "img/yunitto-scourer-set.jpg", name: { ru: "Универсальные скребки Yunitto Премиум (блок 12 шт)", kk: "Yunitto Премиум әмбебап қырғыштары (12 дана)" } },
-    { id: 9, brand: "bafuri", cat: "home", price: 0, badge: "Для уборки", img: "img/bafuri-universal-wipes-hd.jpg", name: { ru: "Универсальные салфетки для уборки Bafuri", kk: "Bafuri әмбебап тазалау майлықтары" } },
 
     // Полость рта
     { id: 10, brand: "yunitto", cat: "oral", price: 340, badge: "100 г", img: "img/yunitto-paste-mint.jpg", name: { ru: "Зубная паста Yunitto Cool Mint", kk: "Yunitto Cool Mint тіс пастасы" } },
@@ -65,11 +61,9 @@ window.SHOP = {
     { id: 62, brand: "yunitto", cat: "oral", price: 160, badge: "Soft · 1 шт", img: "img/yunitto-brush-soft-hd.jpg", name: { ru: "Зубная щётка Yunitto Soft в футляре, 1 шт", kk: "Қораптағы Yunitto Soft тіс щеткасы, 1 дана" } },
     { id: 63, brand: "yunitto", cat: "oral", price: 160, badge: "1 шт", img: "img/yunitto-brush-efficient.jpg", name: { ru: "Зубная щётка Yunitto пастельная, 1 шт", kk: "Yunitto пастель тіс щеткасы, 1 дана" } },
     { id: 64, brand: "yunitto", cat: "oral", price: 210, badge: "Премиум · 1 шт", img: "img/yunitto-brush-210.jpg", name: { ru: "Зубная щётка Yunitto Премиум, 1 шт", kk: "Yunitto Премиум тіс щеткасы, 1 дана" } },
-    { id: 53, brand: "yunitto", cat: "oral", price: 250, badge: "2 в 1", img: "img/yunitto-brush-2in1-hd.jpg", name: { ru: "Зубная щётка Yunitto (2 в 1)", kk: "Yunitto (2-і-1) тіс щеткасы" } },
 
     // Вата и салфетки
     { id: 15, brand: "yunitto", cat: "cotton", price: 360, badge: "100 шт", img: "img/yunitto-cotton-rounds-studio.jpg", name: { ru: "Ватные диски Yunitto Premium Quality, 100 шт", kk: "Yunitto Premium Quality мақта дискілері, 100 дана" } },
-    { id: 37, brand: "yunitto", cat: "cotton", price: 420, badge: "80 шт", img: "img/yunitto-cotton-rounds-80.jpg", name: { ru: "Ватные диски Yunitto Premium Quality, 80 шт", kk: "Yunitto Premium Quality мақта дискілері, 80 дана" } },
     { id: 16, brand: "bafuri", cat: "cotton", price: 430, badge: "80 шт", img: "img/bafuri-cotton-rounds.jpg", name: { ru: "Ватные диски Bafuri Cotton Rounds, 80 шт", kk: "Bafuri Cotton Rounds мақта дискілері, 80 дана" } },
     { id: 39, brand: "bafuri", cat: "cotton", price: 360, badge: "120 шт", img: "img/bafuri-cotton-rounds-120.jpg", name: { ru: "Ватные диски Bafuri Cotton Rounds, 120 шт", kk: "Bafuri Cotton Rounds мақта дискілері, 120 дана" } },
     { id: 17, brand: "yunitto", cat: "cotton", price: 250, badge: "300 шт", img: "img/yunitto-buds-300-hd.jpg", name: { ru: "Ватные палочки Yunitto, 300 шт", kk: "Yunitto мақта таяқшалары, 300 дана" } },
@@ -95,8 +89,6 @@ window.SHOP = {
     { id: 83, brand: "yunitto", cat: "hygiene", price: 340, badge: "Day 240 мм · 12 шт", img: "img/yunitto-pad-240-hd.jpg", name: { ru: "Прокладки Yunitto Day 240 мм (дневные, 12 шт)", kk: "Yunitto Day 240 мм күндізгі төсемелері (12 дана)" } },
     { id: 84, brand: "yunitto", cat: "hygiene", price: 340, badge: "180 мм · 30 шт", img: "img/yunitto-pad-180-clean.jpg", name: { ru: "Ежедневные прокладки Yunitto 180 мм (30 шт)", kk: "Yunitto 180 мм күнделікті төсемелері (30 дана)" } },
     { id: 85, brand: "yunitto", cat: "hygiene", price: 340, badge: "155 мм · 30 шт", img: "img/yunitto-pad-155-clean.jpg", name: { ru: "Ежедневные прокладки Yunitto 155 мм (30 шт)", kk: "Yunitto 155 мм күнделікті төсемелері (30 дана)" } },
-    { id: 86, brand: "yunitto", cat: "hygiene", price: 340, badge: "Подарочная серия", img: "img/yunitto-pads-box.jpg", name: { ru: "Прокладки Yunitto (премиум-серия в коробке)", kk: "Yunitto гигиеналық төсемелері (сыйлық қорабы)" } },
-    { id: 87, brand: "yunitto", cat: "hygiene", price: 340, badge: "Полная линейка", img: "img/yunitto-pads-set.jpg", name: { ru: "Линейка прокладок Yunitto (все виды 155–330 мм)", kk: "Yunitto төсемелер желісі (155–330 мм)" } },
 
     // Туалетная бумага
     { id: 42, brand: "yunitto", cat: "paper", price: 1350, badge: "10 рулонов", img: "img/yunitto-tissue-blue.jpg", name: { ru: "Туалетная бумага Yunitto, 10 рулонов (синяя)", kk: "Yunitto дәретхана қағазы, 10 орам (көк)" } },
