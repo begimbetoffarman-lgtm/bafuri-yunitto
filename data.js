@@ -44,7 +44,7 @@ window.SHOP = {
     { id: 6, brand: "yunitto", cat: "home", price: 650, badge: "900 г", img: "img/yunitto-dishgel-900.jpg", name: { ru: "Гель для мытья посуды Yunitto, 900 г", kk: "Yunitto ыдыс жуу гелі, 900 г" } },
     { id: 29, brand: "yunitto", cat: "home", price: 4000, badge: "5 кг", img: "img/yunitto-dishgel-5kg.jpg", name: { ru: "Гель для мытья посуды Yunitto (канистра), 5 кг", kk: "Yunitto ыдыс жуу гелі (канистр), 5 кг" } },
     { id: 30, brand: "yunitto", cat: "home", price: 16500, badge: "20 кг", img: "img/yunitto-dishgel-20kg.jpg", name: { ru: "Гель для мытья посуды Yunitto (профи), 20 кг", kk: "Yunitto ыдыс жуу гелі (профи), 20 кг" } },
-    { id: 7, brand: "bafuri", cat: "home", price: 880, badge: "Канистра", img: "img/bafuri-dishgel-clean.jpg", name: { ru: "Средство для мытья посуды Bafuri с дозатором", kk: "Дозаторы бар Bafuri ыдыс жуу сұйықтығы" } },
+    { id: 7, brand: "bafuri", cat: "home", price: 900, badge: "Канистра", img: "img/bafuri-dishgel-clean.jpg", name: { ru: "Средство для мытья посуды Bafuri с дозатором", kk: "Дозаторы бар Bafuri ыдыс жуу сұйықтығы" } },
     { id: 49, brand: "yunitto", cat: "home", price: 1700, badge: "Хит", img: "img/yunitto-super-brush.jpg", name: { ru: "Набор для уборки Yunitto Super Brush (щётка + 4 губки)", kk: "Yunitto Super Brush жиынтығы (щетка + 4 губка)" } },
     { id: 50, brand: "yunitto", cat: "home", price: 1500, badge: "Набор", img: "img/yunitto-brush-sponges.jpg", name: { ru: "Щётка с дозатором и набором губок Yunitto", kk: "Дозаторы және губкалары бар Yunitto щеткасы" } },
     { id: 32, brand: "yunitto", cat: "home", price: 300, badge: "4 шт", img: "img/yunitto-sponges-4.jpg", name: { ru: "Губки для посуды Yunitto, 4 шт", kk: "Yunitto ыдыс жуатын губкалары, 4 дана" } },
@@ -64,6 +64,7 @@ window.SHOP = {
 
     // Вата и салфетки
     { id: 15, brand: "yunitto", cat: "cotton", price: 360, badge: "100 шт", img: "img/yunitto-cotton-rounds-studio.jpg", name: { ru: "Ватные диски Yunitto Premium Quality, 100 шт", kk: "Yunitto Premium Quality мақта дискілері, 100 дана" } },
+    { id: 37, brand: "yunitto", cat: "cotton", price: 430, badge: "80 шт", img: "img/yunitto-cotton-rounds-80.jpg", name: { ru: "Ватные диски Yunitto Premium Quality, 80 шт", kk: "Yunitto Premium Quality мақта дискілері, 80 дана" } },
     { id: 16, brand: "bafuri", cat: "cotton", price: 430, badge: "80 шт", img: "img/bafuri-cotton-rounds.jpg", name: { ru: "Ватные диски Bafuri Cotton Rounds, 80 шт", kk: "Bafuri Cotton Rounds мақта дискілері, 80 дана" } },
     { id: 39, brand: "bafuri", cat: "cotton", price: 360, badge: "120 шт", img: "img/bafuri-cotton-rounds-120.jpg", name: { ru: "Ватные диски Bafuri Cotton Rounds, 120 шт", kk: "Bafuri Cotton Rounds мақта дискілері, 120 дана" } },
     { id: 17, brand: "yunitto", cat: "cotton", price: 250, badge: "300 шт", img: "img/yunitto-buds-300-hd.jpg", name: { ru: "Ватные палочки Yunitto, 300 шт", kk: "Yunitto мақта таяқшалары, 300 дана" } },
