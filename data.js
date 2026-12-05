@@ -44,7 +44,7 @@ window.SHOP = {
     { id: 6, brand: "yunitto", cat: "home", price: 650, badge: "900 г", img: "img/yunitto-dishgel-900.jpg", name: { ru: "Гель для мытья посуды Yunitto, 900 г", kk: "Yunitto ыдыс жуу гелі, 900 г" } },
     { id: 29, brand: "yunitto", cat: "home", price: 4000, badge: "5 кг", img: "img/yunitto-dishgel-5kg.jpg", name: { ru: "Гель для мытья посуды Yunitto (канистра), 5 кг", kk: "Yunitto ыдыс жуу гелі (канистр), 5 кг" } },
     { id: 30, brand: "yunitto", cat: "home", price: 16500, badge: "20 кг", img: "img/yunitto-dishgel-20kg.jpg", name: { ru: "Гель для мытья посуды Yunitto (профи), 20 кг", kk: "Yunitto ыдыс жуу гелі (профи), 20 кг" } },
-    { id: 7, brand: "bafuri", cat: "home", price: 900, badge: "Канистра", img: "img/bafuri-dishgel-clean.jpg", name: { ru: "Средство для мытья посуды Bafuri с дозатором", kk: "Дозаторы бар Bafuri ыдыс жуу сұйықтығы" } },
+    { id: 7, brand: "bafuri", cat: "home", price: 900, badge: "1,5 л", img: "img/bafuri-dishgel-clean.jpg", name: { ru: "Средство для мытья посуды Bafuri с дозатором, 1,5 л", kk: "Дозаторы бар Bafuri ыдыс жуу сұйықтығы, 1,5 л" } },
     { id: 49, brand: "yunitto", cat: "home", price: 1700, badge: "Хит", img: "img/yunitto-super-brush.jpg", name: { ru: "Набор для уборки Yunitto Super Brush (щётка + 4 губки)", kk: "Yunitto Super Brush жиынтығы (щетка + 4 губка)" } },
     { id: 50, brand: "yunitto", cat: "home", price: 1500, badge: "Набор", img: "img/yunitto-brush-sponges.jpg", name: { ru: "Щётка с дозатором и набором губок Yunitto", kk: "Дозаторы және губкалары бар Yunitto щеткасы" } },
     { id: 32, brand: "yunitto", cat: "home", price: 300, badge: "4 шт", img: "img/yunitto-sponges-4.jpg", name: { ru: "Губки для посуды Yunitto, 4 шт", kk: "Yunitto ыдыс жуатын губкалары, 4 дана" } },
