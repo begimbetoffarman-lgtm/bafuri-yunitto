@@ -371,6 +371,23 @@ header {
   display: flex; align-items: center; gap: 0.45rem;
   flex-wrap: wrap; padding-top: 0.65rem;
 }
+/* Compact sticky header: one scrollable row of categories, hides while scrolling down */
+#catChips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.1rem; }
+#catChips::-webkit-scrollbar { display: none; }
+.controls-wrap { padding: 0.6rem 0; transition: transform 0.3s var(--ease); }
+.controls-wrap.away { transform: translateY(calc(-100% - 4.25rem)); }
+.card-stepper.pop { animation: stepPop 0.35s var(--ease); }
+@keyframes stepPop { 0% { transform: scale(0.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.to-top {
+  position: fixed; right: 1rem; bottom: 5.5rem; z-index: 44;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--line);
+  box-shadow: var(--shadow-md); font-size: 1.1rem; font-weight: 800;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .controls-wrap, .to-top { transition: none; } .card-stepper.pop { animation: none; } }
 .chip {
   flex-shrink: 0;
   display: inline-flex; align-items: center; gap: 0.4rem;
@@ -688,7 +705,7 @@ footer {
 @media (max-width: 640px) {
   .brand-cards { grid-template-columns: 1fr; }
   .modal-body { grid-template-columns: 1fr; }
-  .controls-wrap { position: static; }
+  .controls-wrap, .controls-wrap.away { position: static; transform: none; }
   .chips-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .chips-row::-webkit-scrollbar { display: none; }
   .hbtn span[data-i="favs"] { display: none; }
@@ -1211,11 +1228,14 @@ function renderGrid() {
     $("#grid").innerHTML = `<div class="empty">${L.empty}</div>`;
     return;
   }
+  const gridKey = lang + ":" + list.map(p => p.id).join(",");
+  const seen = gridKey === window.__gridKey;   // same list (cart/fav change): don't replay reveal
+  window.__gridKey = gridKey;
   $("#grid").innerHTML = list.map(p => {
     const qty = cart[p.id] || 0;
     const isFav = favs.includes(p.id);
     return `
-      <article class="card" data-id="${p.id}">
+      <article class="card${seen ? " in" : ""}" data-id="${p.id}" style="${seen ? "transition:box-shadow .28s,transform .28s" : ""}">
         <div class="pic" data-view="${p.id}">
           <img src="${p.img}" alt="${p.name[lang]}" loading="lazy">
           <div class="card-badges">
@@ -1457,6 +1477,8 @@ document.addEventListener("click", e => {
     const cb = document.querySelector('[data-open="cart"]');
     cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
     if (wasZero) showToast(I18N[lang].addedToast);
+    const st = document.querySelector(`.card[data-id="${id}"] .card-stepper`);
+    if (st) { st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop"); }
     return;
   }
   const decBtn = e.target.closest("[data-dec]");
@@ -1536,6 +1558,26 @@ applyLang();
 renderFilters();
 renderGrid();
 updateCounts();
+</script>
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<script>
+(function () {
+  const ctl = document.getElementById("catalog"), top = document.getElementById("toTop");
+  let last = window.scrollY, tick = false;
+  window.addEventListener("scroll", () => {
+    if (tick) return; tick = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY, d = y - last;
+      if (Math.abs(d) > 6) {
+        ctl.classList.toggle("away", d > 0 && y > document.querySelector(".catalog-head").offsetTop + 200);
+        last = y;
+      }
+      top.classList.toggle("show", y > 900);
+      tick = false;
+    });
+  }, { passive: true });
+  top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
 </script>
 </body>
 </html>
