@@ -1232,6 +1232,17 @@ const CAT_DESC = {
     sweets: "Табиғи жеміс дәмі бар нәзік жапондық мармелад.",
   }
 };
+const BADGE_KK = [
+  [/(\d+)\s*в\s*(\d+)/g, "$1-і-$2"], [/Трусики/g, "Шалбар-жөргек"], [/(?<![А-Яа-я])до\s+(\d+)\s*кг/g, "$1 кг дейін"],
+  [/(?<![А-Яа-я])от\s+(\d+)\s*кг/g, "$1 кг-нан"], [/(\d+)\s*шт/g, "$1 дана"], [/рулонов|рулона/g, "рулон"],
+  [/Большая пачка/g, "Үлкен қаптама"], [/Для уборки/g, "Жинауға"], [/Подарочное/g, "Сыйлық"], [/Упаковка/g, "Қаптама"],
+  [/Детская/g, "Балалар"], [/Набор/g, "Жиынтық"], [/Мыло/g, "Сабын"], [/Хит/g, "Хит"], [/Гель/g, "Гель"], [/Ассорти/g, "Ассорти"],
+  [/Премиум/g, "Премиум"]
+];
+const badgeText = p => {
+  const b = p.badge || "";
+  return lang === "kk" ? BADGE_KK.reduce((t, [re, to]) => t.replace(re, to), b) : b;
+};
 const getDesc = p => (p.desc && p.desc[lang]) || CAT_DESC[lang][p.cat] || "";
 const saveState = () => {
   localStorage.setItem("by_cart", JSON.stringify(cart));
@@ -1339,7 +1350,7 @@ function renderGrid() {
           <img src="${p.img}" alt="${p.name[lang]}" loading="lazy">
           <div class="card-badges">
             <span class="pill ${p.brand}">${S.brands[p.brand]}</span>
-            ${p.badge ? `<span class="pill vol">${p.badge}</span>` : ""}
+            ${p.badge ? `<span class="pill vol">${badgeText(p)}</span>` : ""}
           </div>
           <button class="heart" data-fav="${p.id}" aria-pressed="${isFav}" aria-label="${L.favs}">♥</button>
         </div>
@@ -1350,7 +1361,7 @@ function renderGrid() {
           <div class="price-row">
             <span class="price ${p.price === 0 ? 'ask' : ''}">${fmt(p.price)}</span>
             ${p.cat === 'baby' && p.price > 0 && /(\d+)\s*шт/.test(p.badge || '')
-              ? `<span class="per-unit">~${Math.round(p.price / +p.badge.match(/(\d+)\s*шт/)[1])} ₸/шт</span>`
+              ? `<span class="per-unit">~${Math.round(p.price / +p.badge.match(/(\d+)\s*шт/)[1])} ₸/${lang === "kk" ? "дана" : "шт"}</span>`
               : ""}
           </div>
           ${qty > 0
@@ -1539,7 +1550,7 @@ function openProductModal(id) {
       <div style="display:flex;gap:.4rem;flex-wrap:wrap">
         <span class="pill ${p.brand}">${S.brands[p.brand]}</span>
         <span class="pill vol">${S.cats[p.cat][lang]}</span>
-        ${p.badge ? `<span class="pill vol">${p.badge}</span>` : ""}
+        ${p.badge ? `<span class="pill vol">${badgeText(p)}</span>` : ""}
       </div>
       <h3>${p.name[lang]}</h3>
       <p style="font-size:0.9rem;color:var(--muted);line-height:1.45">${getDesc(p)}</p>
