@@ -109,7 +109,6 @@ window.SHOP = {
     { id: 66, brand: "bafuri", cat: "baby", price: 3100, badge: "L/4 · 9–14 кг · 52 шт", img: "img/bafuri-diaper-l-clean.jpg", name: { ru: "Подгузники Bafuri, размер 4 (L, 9–14 кг, 52 шт)", kk: "Bafuri жөргектері, 4-өлшем (L, 9–14 кг, 52 дана)" } },
     { id: 67, brand: "bafuri", cat: "baby", price: 3100, badge: "XL/5 · 12–17 кг · 44 шт", img: "img/bafuri-diaper-xl-clean.jpg", name: { ru: "Подгузники Bafuri, размер 5 (XL, 12–17 кг, 44 шт)", kk: "Bafuri жөргектері, 5-өлшем (XL, 12–17 кг, 44 дана)" } },
     { id: 68, brand: "bafuri", cat: "baby", price: 3100, badge: "XXL/6 · от 15 кг · 40 шт", img: "img/bafuri-diaper-xxl-clean.jpg", name: { ru: "Подгузники Bafuri, размер 6 (XXL, от 15 кг, 40 шт)", kk: "Bafuri жөргектері, 6-өлшем (XXL, 15 кг-нан, 40 дана)" } },
-    { id: 69, brand: "bafuri", cat: "baby", price: 3100, badge: "7 · от 17 кг", img: "img/bafuri-diaper-xxl-clean.jpg", name: { ru: "Подгузники Bafuri, размер 7 (от 17 кг)", kk: "Bafuri жөргектері, 7-өлшем (17 кг-нан)" } },
 
     { id: 56, brand: "bafuri", cat: "baby", price: 3100, badge: "Трусики M/3 · 6–11 кг · 46 шт", img: "img/bafuri-pants-m-clean.jpg", name: { ru: "Трусики Bafuri, размер 3 (M, 6–11 кг, 46 шт)", kk: "Bafuri жөргек-шалбаршалары, 3-өлшем (M, 6–11 кг, 46 дана)" } },
     { id: 71, brand: "bafuri", cat: "baby", price: 3100, badge: "Трусики L/4 · 9–14 кг · 44 шт", img: "img/bafuri-pants-l-clean.jpg", name: { ru: "Трусики Bafuri, размер 4 (L, 9–14 кг, 44 шт)", kk: "Bafuri жөргек-шалбаршалары, 4-өлшем (L, 9–14 кг, 44 дана)" } },
